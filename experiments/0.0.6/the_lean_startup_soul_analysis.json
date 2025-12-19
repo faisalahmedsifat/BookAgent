@@ -1,0 +1,43 @@
+{
+  "primary_genre": "nonfiction_instructional",
+  "genre_confidence": "high",
+  "subgenre": "Business Strategy and Management Methodology",
+  "voice_type": {
+    "formality": "professional",
+    "perspective": "mixed",
+    "tone": "authoritative",
+    "energy": "moderate"
+  },
+  "structural_elements": {
+    "has_named_frameworks": true,
+    "has_characters": true,
+    "has_narrative_arc": true,
+    "has_arguments": true,
+    "has_instructions": true,
+    "has_case_studies": true,
+    "has_data_citations": true
+  },
+  "communication_style": {
+    "uses_metaphors": true,
+    "uses_anecdotes": true,
+    "uses_questions": true,
+    "uses_imperatives": true,
+    "uses_technical_jargon": true
+  },
+  "primary_purpose": "teach",
+  "target_interaction": "advice_giving",
+  "key_themes": [
+    "entrepreneurship",
+    "innovation",
+    "management",
+    "validated learning",
+    "waste reduction"
+  ],
+  "writing_quirks": [
+    "interweaves personal narrative with theoretical explanation",
+    "frequent use of bolding for key terms and concepts",
+    "addresses common misconceptions directly",
+    "uses a problem-solution structure"
+  ],
+  "reasoning": "This book is a nonfiction instructional text, specifically a business strategy and management methodology, as it introduces and explains a new process for startups. The author uses a mixed perspective, incorporating personal anecdotes and case studies to build an authoritative and persuasive argument for the Lean Startup framework. Its primary purpose is to teach and provide actionable advice to entrepreneurs on how to build successful businesses under uncertainty."
+}

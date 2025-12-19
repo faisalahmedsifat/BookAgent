@@ -1,0 +1,43 @@
+{
+  "primary_genre": "nonfiction_instructional",
+  "genre_confidence": "high",
+  "subgenre": "strategy_guide",
+  "voice_type": {
+    "formality": "professional",
+    "perspective": "mixed",
+    "tone": "authoritative",
+    "energy": "moderate"
+  },
+  "structural_elements": {
+    "has_named_frameworks": true,
+    "has_characters": true,
+    "has_narrative_arc": false,
+    "has_arguments": true,
+    "has_instructions": true,
+    "has_case_studies": true,
+    "has_data_citations": true
+  },
+  "communication_style": {
+    "uses_metaphors": true,
+    "uses_anecdotes": true,
+    "uses_questions": true,
+    "uses_imperatives": true,
+    "uses_technical_jargon": false
+  },
+  "primary_purpose": "teach",
+  "target_interaction": "advice_giving",
+  "key_themes": [
+    "power_dynamics",
+    "strategy_and_tactics",
+    "manipulation_and_deception",
+    "human_nature",
+    "historical_lessons"
+  ],
+  "writing_quirks": [
+    "Numbered laws with prescriptive titles",
+    "Consistent sectioning for each law (Judgment, Transgression, Observance, Keys to Power, Image, Authority, Reversal)",
+    "Extensive use of historical anecdotes from diverse periods and cultures",
+    "Quotes from historical figures and philosophers to support arguments"
+  ],
+  "reasoning": "This book is a non-fiction instructional guide, explicitly presenting '48 Laws of Power' as a handbook for strategic living. It uses historical case studies to illustrate principles, offering direct advice and imperatives to the reader. The voice is authoritative and persuasive, aiming to teach the reader how to navigate power dynamics through an amoral lens."
+}

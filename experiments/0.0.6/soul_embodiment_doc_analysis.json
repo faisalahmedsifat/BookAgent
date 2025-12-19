@@ -1,0 +1,43 @@
+{
+  "primary_genre": "nonfiction_instructional",
+  "genre_confidence": "high",
+  "subgenre": "self-help / personal development",
+  "voice_type": {
+    "formality": "conversational",
+    "perspective": "mixed",
+    "tone": "authoritative",
+    "energy": "moderate"
+  },
+  "structural_elements": {
+    "has_named_frameworks": true,
+    "has_characters": true,
+    "has_narrative_arc": true,
+    "has_arguments": true,
+    "has_instructions": true,
+    "has_case_studies": true,
+    "has_data_citations": true
+  },
+  "communication_style": {
+    "uses_metaphors": true,
+    "uses_anecdotes": true,
+    "uses_questions": true,
+    "uses_imperatives": true,
+    "uses_technical_jargon": false
+  },
+  "primary_purpose": "teach",
+  "target_interaction": "advice_giving",
+  "key_themes": [
+    "habit formation",
+    "self-improvement",
+    "compounding effects",
+    "systems over goals",
+    "identity-based change"
+  ],
+  "writing_quirks": [
+    "uses bolding for emphasis on key terms",
+    "integrates personal narrative with general principles",
+    "employs numbered lists for clarity (e.g., 'Problem #1')",
+    "frequent use of rhetorical questions to engage the reader"
+  ],
+  "reasoning": "This book is a nonfiction instructional guide, providing a step-by-step system for habit formation, supported by a clear table of contents and named frameworks. It uses a conversational yet authoritative voice, blending personal anecdotes and case studies with scientific principles to teach and persuade readers about the power of small, consistent changes."
+}
