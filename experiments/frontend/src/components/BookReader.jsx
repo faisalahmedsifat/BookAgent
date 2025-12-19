@@ -189,9 +189,17 @@ const BookReader = ({ url, settings, onToggleControls }) => {
                     getRendition={(rendition) => {
                         renditionRef.current = rendition;
                         // Apply initial theme/settings manually
+                        const colors = {
+                            dark: { bg: '#0d1117', fg: '#c9d1d9' },
+                            light: { bg: '#ffffff', fg: '#0d1117' },
+                            sepia: { bg: '#f4ecd8', fg: '#5b4636' },
+                        }[settings?.theme || 'dark'];
+
                         rendition.themes.fontSize(`${settings?.fontSize || 100}%`);
                         rendition.themes.default({
                             body: {
+                                background: colors.bg,
+                                color: colors.fg,
                                 paddingTop: `${settings?.verticalMargin || 0}px !important`,
                                 paddingBottom: `${settings?.verticalMargin || 0}px !important`,
                                 paddingLeft: `${settings?.margin || 10}% !important`,
