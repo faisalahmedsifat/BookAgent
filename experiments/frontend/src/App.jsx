@@ -3,11 +3,27 @@ import { Atom, Settings, MessageSquare, ArrowLeft } from 'lucide-react';
 import ChatSidebar from './components/ChatSidebar';
 import BookReader from './components/BookReader';
 import Library from './components/Library';
+import ReaderSettingsPanel from './components/ReaderSettingsPanel';
 
 const App = () => {
   // Navigation State
   const [view, setView] = useState('library'); // 'library' | 'reader'
   const [currentBook, setCurrentBook] = useState(null);
+
+  // Settings State
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [showControls, setShowControls] = useState(true);
+
+  const toggleControls = () => setShowControls(prev => !prev);
+
+  const [readerSettings, setReaderSettings] = useState({
+    theme: 'dark', // 'dark' | 'light' | 'sepia'
+    fontSize: 100,
+    lineHeight: 1.6,
+    margin: 10,
+    verticalMargin: 0,
+    flow: 'paginated', // 'paginated' | 'scrolled'
+  });
 
   // Chat State
   const [messages, setMessages] = useState([
@@ -128,6 +144,17 @@ const App = () => {
     };
   }, [sessionId, currentBook]);
 
+  // Sync Body Background with Theme
+  useEffect(() => {
+    const globalBg = {
+      dark: '#0d1117',
+      light: '#ffffff',
+      sepia: '#f4ecd8',
+    }[readerSettings.theme];
+
+    document.body.style.backgroundColor = globalBg;
+  }, [readerSettings.theme]);
+
   const handleSendMessage = (e) => {
     e.preventDefault();
     if (!input.trim() || loading || connectionStatus !== 'connected') return;
@@ -152,11 +179,26 @@ const App = () => {
     setCurrentBook(null);
   };
 
+  const updateSettings = (newSettings) => {
+    setReaderSettings(prev => ({ ...prev, ...newSettings }));
+  };
+
+  // Global Theme Background
+  const globalBg = {
+    dark: '#0d1117',
+    light: '#ffffff',
+    sepia: '#f4ecd8',
+  }[readerSettings.theme];
+
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-[#0d1117] text-white font-outfit">
+    <div
+      className="relative h-screen w-screen overflow-hidden text-white font-outfit transition-colors duration-300"
+      style={{ backgroundColor: globalBg }}
+    >
 
       {/* Header / Top Bar */}
-      <header className="absolute top-0 left-0 right-0 h-16 bg-black/40 backdrop-blur-md border-b border-white/5 z-30 flex items-center justify-between px-6 transition-all">
+      <header className={`absolute top-0 left-0 right-0 h-16 bg-black/40 backdrop-blur-md border-b border-white/5 z-[60] flex items-center justify-between px-6 transition-transform duration-300 ${showControls ? 'translate-y-0' : '-translate-y-full'
+        }`}>
         <div className="flex items-center gap-3">
           {view === 'reader' && (
             <button
@@ -191,20 +233,38 @@ const App = () => {
             </button>
           )}
 
-          <button className="p-2 hover:bg-white/10 rounded-full transition-colors text-white/50 hover:text-white">
+          <button
+            onClick={() => setSettingsOpen(!settingsOpen)}
+            className={`p-2 rounded-full transition-colors ${settingsOpen ? 'bg-white/20 text-white' : 'hover:bg-white/10 text-white/50 hover:text-white'}`}
+          >
             <Settings size={20} />
           </button>
         </div>
       </header>
 
+      {/* Settings Panel */}
+      {settingsOpen && (
+        <ReaderSettingsPanel
+          settings={readerSettings}
+          updateSettings={updateSettings}
+          onClose={() => setSettingsOpen(false)}
+        />
+      )}
+
       {/* Main Content Area */}
-      <main className="h-full pt-16 overflow-hidden">
+      <main className={`h-full overflow-hidden ${view === 'library' ? 'pt-16' : ''}`}>
         {view === 'library' ? (
           <div className="h-full overflow-y-auto">
             <Library onSelectBook={handleSelectBook} />
           </div>
         ) : (
-          currentBook && <BookReader url={currentBook.path} />
+          currentBook && (
+            <BookReader
+              url={currentBook.path}
+              settings={readerSettings}
+              onToggleControls={toggleControls}
+            />
+          )
         )}
       </main>
 
