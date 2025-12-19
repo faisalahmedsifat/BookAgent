@@ -44,15 +44,30 @@ def save_chat_log(messages, session_id):
     with open(log_path, "w") as f:
         json.dump(serializable_messages, f, indent=2)
 
+# Agent Map
+AGENT_MAP = {
+    'atomic_habits': '0.0.6/soul_embodiment_doc.md',
+    'lean_startup': '0.0.6/the_lean_startup_soul.md',
+    '48_laws': '0.0.6/the_48_laws_of_power_soul.md'
+}
+
 @app.websocket("/ws/{session_id}")
-async def websocket_endpoint(websocket: WebSocket, session_id: str):
+async def websocket_endpoint(websocket: WebSocket, session_id: str, agent_id: str = "atomic_habits"):
     await websocket.accept()
     
     # Init LLM
     llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash")
     
     # Load Soul Document
-    soul_doc_path = os.path.join(os.path.dirname(__file__), "0.0.6", "soul_embodiment_doc.md")
+    soul_filename = AGENT_MAP.get(agent_id, AGENT_MAP['atomic_habits'])
+    soul_doc_path = os.path.join(os.path.dirname(__file__), soul_filename)
+    
+    if not os.path.exists(soul_doc_path):
+        print(f"Warning: Soul document not found: {soul_doc_path}")
+        await websocket.send_json({"type": "error", "content": f"Soul document not found for {agent_id}"})
+        await websocket.close()
+        return
+
     with open(soul_doc_path, "r") as f:
         soul_document = f.read()
 

@@ -1,0 +1,23 @@
+[
+    {
+        "id": "atomic_habits",
+        "title": "Atomic Habits",
+        "author": "James Clear",
+        "path": "/books/Atomic Habits - James Clear.epub",
+        "coverColor": "from-amber-500 to-orange-600"
+    },
+    {
+        "id": "48_laws",
+        "title": "The 48 Laws of Power",
+        "author": "Robert Greene",
+        "path": "/books/The 48 Laws of Power - Robert Greene.epub",
+        "coverColor": "from-slate-700 to-slate-900"
+    },
+    {
+        "id": "lean_startup",
+        "title": "The Lean Startup",
+        "author": "Eric Ries",
+        "path": "/books/The Lean Startup - Eric Ries.epub",
+        "coverColor": "from-blue-500 to-indigo-600"
+    }
+]
